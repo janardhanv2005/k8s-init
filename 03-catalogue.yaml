@@ -35,8 +35,9 @@ spec:
       - name: check-mongodb
         image: busybox:1.28
         command: ["sh", "-c"]
-        args: |
-          unitl nc -ZW 3 mongodb 27017; do
+        args: 
+        - |
+          unitl nc -zw 3 mongodb 27017; do
             echo "waiting for mongodb"
             sleep 3
           done 
